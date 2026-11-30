@@ -19,6 +19,8 @@ import HomePage from './pages/home/HomePage.js';
 import ContactPage from './pages/contactUs/ContactPage.js';
 import ServicePage from './pages/service/ServicePage.js';
 import AboutPage from './pages/about/AboutPage.js';
+import ProjectPage from './pages/Project/ProjectPage.js';
+
 
 // Service 
 import WebdevelopmentService from './pages/service/WebdevelopmentService.js';
@@ -108,6 +110,7 @@ root.render(
           <Route path="/service/ms-office-365" element={<MSOffice365 />} />
 
           <Route path='/about' element={<AboutPage />} />
+          <Route path='/project' element={<ProjectPage />} />
 
           {/* Blog pages */}
           <Route path='/blog' element={<BlogPage />} />

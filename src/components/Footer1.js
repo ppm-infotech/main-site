@@ -123,7 +123,7 @@ export default function Footer() {
               <div className='footer-icon-info'>
                 <p className='mt-2' >
                   <span className='color-main'>Australia: </span>
-                  Adelaide, Australia
+                  25, De Sassenay Cres, Modbury Heights, 5092
                 </p>
               </div>
             </div>

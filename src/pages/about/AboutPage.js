@@ -3,7 +3,6 @@ import "../../styles/aboutPage.css";
 import PageHeader from '../../components/PageHeader';
 import AboutSection from './AboutSection';
 import HomeCounter from '../home/HomeCounter.js';
-import ProjectSction from '../home/ProjectSection.js';
 import { Testimonial } from './Testimonial.js';
 
 export default function AboutPage() {
@@ -20,7 +19,6 @@ export default function AboutPage() {
       <PageHeader />
       <AboutSection />
       <HomeCounter />
-      <ProjectSction />
       <Testimonial />
     </>
   )

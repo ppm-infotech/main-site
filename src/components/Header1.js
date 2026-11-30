@@ -50,6 +50,7 @@ function Header() {
                 <ul className="navbar-nav mx-auto">
                   <li className="nav-item"><NavLink to="/" end className="nav-link">Home</NavLink></li>
                   <li className="nav-item"><NavLink to="/about" className="nav-link">About</NavLink></li>
+                  <li className="nav-item"><NavLink to="/project" className="nav-link">Project</NavLink></li>
                   <li className="nav-item"><NavLink to="/service" className="nav-link" >Services</NavLink></li> 
                   <li className="nav-item dropdown ppm-menu-drpdn">
                     <span

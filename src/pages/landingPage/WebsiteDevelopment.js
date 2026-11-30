@@ -1,7 +1,6 @@
 import SEO from '../../components/SEO';
 import HeroLendingPage from './HeroLendingPage';
 import ButtonComponent from "../../components/button";
-import ProjectSection from '../../pages/home/ProjectSection.js';
 
 
 import '../../styles/lendingpage.css';
@@ -321,8 +320,6 @@ export default function WebsiteDevelopment() {
         </div>
       </section>
 
-      {/* Project Section */}
-      <ProjectSection />
 
       {/* Price Col  */}
       <section className='price-section py-5'>

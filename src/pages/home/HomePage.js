@@ -34,7 +34,6 @@ export default function HomePage() {
       <SkilsSection />
       <WhyChooseUs />
       <HomeCounter />
-      {/* <ProjectSection/> */}
       <PriceSection />
       <ContactSection />
       <BlogSection />

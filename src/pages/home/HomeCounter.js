@@ -50,7 +50,7 @@ function HomeCounter() {
           />
 
           <CounterItem
-            target={196}
+            target={2100}
             title="Our Clients"
             icon="fa-solid fa-user-check"
           />
