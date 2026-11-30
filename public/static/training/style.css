@@ -172,11 +172,11 @@
 }
 
 .nav-right-btn-sec {
-    width: 30%;
+    width: 20%;
 }
 
 .navbar-nav {
-    gap: 25px;
+    gap: 0px;
 }
 
 .menu-holder .nav-link {
