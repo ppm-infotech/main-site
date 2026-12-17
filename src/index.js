@@ -10,8 +10,7 @@ import { HelmetProvider } from 'react-helmet-async';
 
 
 import ScrollToTop from './components/ScrollToTop.js';
-// import Header from './components/Header1.js';
-// import Footer from './components/Footer1.js';
+
 import PublicLayout from "./layouts/PublicLayout";
 import AdminLayout from "./layouts/AdminLayout";
 
@@ -20,7 +19,7 @@ import ContactPage from './pages/contactUs/ContactPage.js';
 import ServicePage from './pages/service/ServicePage.js';
 import AboutPage from './pages/about/AboutPage.js';
 import ProjectPage from './pages/Project/ProjectPage.js';
-
+import ApplyjobHome from './pages/ApplyJob/ApplyjobHome.js';
 
 // Service 
 import WebdevelopmentService from './pages/service/WebdevelopmentService.js';
@@ -56,6 +55,8 @@ import GoogleworkspaceLending from './pages/landingPage/GoogleworkspaceLending.j
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage.js';
 import TermsConditionsPage from './pages/TermsConditionsPage.js';
 
+import { AuthProvider } from './context/AuthContext.js';
+import ApplicantRoute from './components/ApplicantRoute.js';
 
 
 
@@ -90,66 +91,74 @@ console.error = (...args) => {
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <HelmetProvider>
+
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        {/* Public Website */}
-        <Route element={<PublicLayout />}>
+      <AuthProvider>
+        <ScrollToTop />
+        <Routes>
+          {/* Public Website */}
+          <Route element={<PublicLayout />}>
 
-          <Route path='/' element={<HomePage />} />
-          <Route path='/contact' element={<ContactPage />} />
-          <Route path='/service' element={<ServicePage />} />
+            <Route path='/' element={<HomePage />} />
+            <Route path='/contact' element={<ContactPage />} />
+            <Route path='/service' element={<ServicePage />} />
 
-          <Route path="/service/website-development" element={<WebdevelopmentService />} />
-          <Route path="/service/web-design" element={<WebDesignService />} />
-          <Route path="/service/seo" element={<SeoService />} />
-          <Route path="/service/smo" element={<SmoService />} />
-          <Route path="/service/google-ad" element={<GoogleAdService />} />
-          <Route path="/service/meta-ad" element={<MetaAdService />} />
-          <Route path="/service/google-workspace" element={<Googleworkspace />} />
-          <Route path="/service/ms-office-365" element={<MSOffice365 />} />
+            <Route path="/service/website-development" element={<WebdevelopmentService />} />
+            <Route path="/service/web-design" element={<WebDesignService />} />
+            <Route path="/service/seo" element={<SeoService />} />
+            <Route path="/service/smo" element={<SmoService />} />
+            <Route path="/service/google-ad" element={<GoogleAdService />} />
+            <Route path="/service/meta-ad" element={<MetaAdService />} />
+            <Route path="/service/google-workspace" element={<Googleworkspace />} />
+            <Route path="/service/ms-office-365" element={<MSOffice365 />} />
 
-          <Route path='/about' element={<AboutPage />} />
-          <Route path='/project' element={<ProjectPage />} />
+            <Route path='/about' element={<AboutPage />} />
+            <Route path='/project' element={<ProjectPage />} />
+            <Route
+              path='/apply-job/register'
+              element={<ApplicantRoute><ApplyjobHome /></ApplicantRoute>}
+            />
 
-          {/* Blog pages */}
-          <Route path='/blog' element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogDetauls />} />
+            {/* Blog pages */}
+            <Route path='/blog' element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogDetauls />} />
 
-          {/* Landing Pages */}
-          <Route path="/website-development" element={<WebsiteDevelopment />} />
-          <Route path='/google-workspace' element={<GoogleworkspaceLending />} />
+            {/* Landing Pages */}
+            <Route path="/website-development" element={<WebsiteDevelopment />} />
+            <Route path='/google-workspace' element={<GoogleworkspaceLending />} />
 
-          {/* Privacy Policy & Term & Condition Pages */}
-          <Route path='/privacy-policy' element={<PrivacyPolicyPage />} />
-          <Route path='/term-condition' element={<TermsConditionsPage />} />
+            {/* Privacy Policy & Term & Condition Pages */}
+            <Route path='/privacy-policy' element={<PrivacyPolicyPage />} />
+            <Route path='/term-condition' element={<TermsConditionsPage />} />
 
-          {/* page not found */}
-          <Route path="*" element={<NotFound />} />
-        </Route>
+            {/* page not found */}
+            <Route path="*" element={<NotFound />} />
+          </Route>
 
-        {/* Admin Login */}
-        <Route path="/admin/login" element={<Login />} />
+          {/* Admin Login */}
+          <Route path="/admin/login" element={<Login />} />
 
-        {/* Protected Admin */}
-        <Route
-          element={
-            <ProtectedRoute>
-              <AdminLayout />
-            </ProtectedRoute>
-          }
-        >
-          <Route path="/admin/dashboard" element={<Dashboard />} />
-          <Route path="/admin/blogs" element={<BlogList />} />
-          <Route path="/admin/blogs/create" element={<CreateBlog />} />
-          <Route path="/admin/blogs/edit/:id" element={<EditBlog />} />
+          {/* Protected Admin */}
+          <Route
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/admin/dashboard" element={<Dashboard />} />
+            <Route path="/admin/blogs" element={<BlogList />} />
+            <Route path="/admin/blogs/create" element={<CreateBlog />} />
+            <Route path="/admin/blogs/edit/:id" element={<EditBlog />} />
 
-        </Route>
+          </Route>
 
 
 
-      </Routes>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
+
 
     <ToastContainer
       position="top-right"

@@ -4,6 +4,7 @@ import { auth } from "../../firebase/config";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 
 const ONE_DAY = 24 * 60 * 60 * 1000; // 24 Hours
+const ADMIN_UID = process.env.REACT_APP_ADMIN_UID;
 
 function ProtectedRoute({ children }) {
     const [loading, setLoading] = useState(true);
@@ -13,6 +14,13 @@ function ProtectedRoute({ children }) {
         const unsubscribe = onAuthStateChanged(auth, async (user) => {
 
             if (!user) {
+                setIsAuthorized(false);
+                setLoading(false);
+                return;
+            }
+
+            if (user.uid !== ADMIN_UID) {
+                // logged-in applicant, not admin: block, but don't sign them out
                 setIsAuthorized(false);
                 setLoading(false);
                 return;

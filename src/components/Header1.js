@@ -1,12 +1,37 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import "../styles/header.css";
+import React, { useState, useEffect } from 'react';
+import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from "../context/AuthContext";
+import ApplyModal from "./ApplyModal";
 
+import "../styles/header.css";
 
 import ButtonComponent from './button.js';
 import Sidebar from './Sidebar.js';
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const [showApply, setShowApply] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Opens the popup when the route guard sends a logged-out user to /?register=1
+  useEffect(() => {
+    if (searchParams.get("register") === "1") {
+      setShowApply(true);
+      setSearchParams({}, { replace: true }); // clean the URL
+    }
+  }, [searchParams, setSearchParams]);
+
+  const handleApplyClick = (e) => {
+    e.preventDefault();
+    if (user) {
+      navigate("/apply-job/register"); // already logged in, go straight there
+    } else {
+      setShowApply(true); // otherwise open the popup
+    }
+  };
+
   return (
     <>
       <header className="header">
@@ -14,10 +39,25 @@ function Header() {
 
           <div className='row action-bar py-2'>
             <div className='col-lg-6 col-md-6 col-12 left-action-bar'>
-              Are you ready to grow up your business?
-              <Link to="/contact" className="top-contact ms-2">
-                Contact Us →
+              Are you ready to work with us?
+              <Link
+                to="/apply-job/register"
+                onClick={handleApplyClick}
+                className="top-contact ms-2"
+                style={{ color: "#6610f2" }}
+              >
+                Apply for Job →
               </Link>
+              {user && (
+                <button
+                  type="button"
+                  className="btn btn-link p-0 ms-3"
+                  onClick={async () => { await logout(); navigate("/"); }}
+                >
+                  Logout
+                </button>
+              )}
+
             </div>
 
             <div className='col-lg-6 col-md-6 col-12 rgt-action-bar text-end'>
@@ -51,10 +91,10 @@ function Header() {
                   <li className="nav-item"><NavLink to="/" end className="nav-link">Home</NavLink></li>
                   <li className="nav-item"><NavLink to="/about" className="nav-link">About</NavLink></li>
                   <li className="nav-item"><NavLink to="/project" className="nav-link">Project</NavLink></li>
-                  <li className="nav-item"><NavLink to="/service" className="nav-link" >Services</NavLink></li> 
+                  <li className="nav-item"><NavLink to="/service" className="nav-link" >Services</NavLink></li>
                   <li className="nav-item dropdown ppm-menu-drpdn">
                     <span
-                      className="nav-link dropdown-toggle" 
+                      className="nav-link dropdown-toggle"
                       role="button"
                       data-bs-toggle="dropdown"
                       aria-expanded="false"
@@ -121,6 +161,7 @@ function Header() {
         <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
 
       </header>
+      <ApplyModal show={showApply} onClose={() => setShowApply(false)} />
     </>
 
   )
