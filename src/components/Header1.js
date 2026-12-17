@@ -136,6 +136,39 @@ function Header() {
                         </a>
                       </li>
 
+                      <li>
+                        <a
+                          className="dropdown-item"
+                          href="https://ppminfotech.com/python-fullstack-course/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Python FullStack Development
+                        </a>
+                      </li>
+
+                      <li>
+                        <a
+                          className="dropdown-item"
+                          href="https://ppminfotech.com/data-science-course/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Data Science
+                        </a>
+                      </li>
+
+                      <li>
+                        <a
+                          className="dropdown-item"
+                          href="https://ppminfotech.com/ai-ml-course/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          AI & ML
+                        </a>
+                      </li>
+
                     </ul>
                   </li>
                   <li className="nav-item"><NavLink to="/contact" className="nav-link">Contact</NavLink></li>
