@@ -204,7 +204,7 @@
     color: var(--title-color);
     font-size: 18px;
     font-weight: 500;
-    margin: 0 14px;
+    margin: 0 5px;
     transition: 0.3s;
     position: relative;
 }
@@ -975,4 +975,32 @@
     .left-action-bar {
         display: none;
     }
+}
+
+
+/* Faq */
+/* Remove Bootstrap accordion default blue background */
+.pt_faq_accordion .accordion-button:not(.collapsed) {
+    background-color: #f15a24;
+    color: #000;
+    box-shadow: none;
+}
+
+/* Remove blue focus outline and shadow */
+.pt_faq_accordion .accordion-button:focus {
+    box-shadow: none;
+    outline: none;
+    border-color: transparent;
+}
+
+/* Keep collapsed button styling consistent */
+.pt_faq_accordion .accordion-button {
+    background-color: #fff;
+    color: #000;
+    box-shadow: none;
+}
+
+/* Remove accordion item border if required */
+.pt_faq_accordion .accordion-item {
+    border-color: #ddd;
 }

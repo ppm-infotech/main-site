@@ -8,7 +8,7 @@
     overflow: hidden;
     z-index: 1;
     width: 100%;
-    background: url(/static/training/assets/Banner-Background-Image.png);
+    background: url(/static/training/assets/data_science/Data-science-banner-backgroun.jpeg);
     padding: 0;
     margin-top: -125px;
     height: 800px;
@@ -27,7 +27,7 @@
 .hero-content-box img {
     height: 360px;
     width: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: bottom right;
 }
 
@@ -53,7 +53,7 @@
     font-size: clamp(13px, 1.2vw, 17px);
 }
 
-.hero-content-box .span-heilight {
+.span-heilight {
     background-color: #ff4500;
     border-radius: 5px;
     padding: 3px;
@@ -494,7 +494,7 @@
 
 /* Main Image */
 .pt_main_img {
-    width: 480px;
+    width: 100%;
     height: 500px;
     border-radius: 40px;
     overflow: hidden;
@@ -509,8 +509,8 @@
 /* Girl Curved Image */
 .pt_curve_img {
     position: absolute;
-    bottom: 0;
-    right: 0px;
+    bottom: -31px;
+    right: -50px;
     width: 230px;
     height: 230px;
     overflow: hidden;
@@ -629,6 +629,80 @@
     margin-bottom: 3px;
 }
 
+.pt_choose_content_list h4 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.pt_choose_content_list h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 46px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ff6b6b, #e63946);
+}
+
+.pt_choose_content_list ul {
+    display: grid;
+    gap: 12px;
+}
+
+.pt_choose_content_list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .06);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .04);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    line-height: 1.5;
+}
+
+.pt_choose_content_list li:hover {
+    transform: translateX(4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
+    border-color: rgba(230, 57, 70, .25);
+}
+
+.pt_choose_content_list li i {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .95rem;
+    color: #fff;
+    background: linear-gradient(135deg, #13024b, #846cd3);
+    box-shadow: 0 4px 10px rgba(230, 57, 70, .28);
+    margin-top: 0;
+}
+
+.pt_choose_content_list li span {
+    font-size: .95rem;
+    color: #4a4a4a;
+}
+
+.pt_choose_content_list li span strong {
+    color: #1c1c1c;
+    font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+    .pt_choose_content_list li {
+        padding: 11px 12px;
+    }
+}
+
 /* ========== COURSE DETAILS & ENROLLMENT SECTION ========== */
 .pt_course_section {
     padding: 70px 0;
@@ -732,15 +806,6 @@
     color: #fd591d;
 }
 
-.pt_action_btn {
-    background: white;
-    color: #3498ff;
-    border: none;
-    padding: 14px 30px;
-    border-radius: 40px;
-    font-weight: 700;
-    transition: 0.3s;
-}
 
 .pt_action_btn:hover {
     background: #0d6efd;
@@ -954,9 +1019,9 @@ table td:nth-child(3) {
 /* Border */
 .pt_image_border {
     position: absolute;
-    width: 470px;
-    height: 494px;
-    border: 2px dashed rgb(143 152 237 / 25%);
+    width: 100%;
+    height: 100%;
+    border: 2px dashed rgb(96 108 225 / 89%);
     border-radius: 28px;
     top: 15px;
     left: 50%;
@@ -965,7 +1030,7 @@ table td:nth-child(3) {
 
 .pt_main_image {
     position: relative;
-    width: 440px;
+    width: calc(100% - 50px);
     border-radius: 24px;
     overflow: hidden;
     border: 8px solid #a7a58466;
@@ -979,12 +1044,40 @@ table td:nth-child(3) {
 .pt_shape_1 {
     position: absolute;
     top: 34px;
-    left: 44px;
-    width: 65px;
+    left: -25px;
+    z-index: 0;
+    width: 80px;
     height: 65px;
     border-radius: 50%;
-    background: rgb(104 112 180 / 27%);
+    background: rgb(7 18 115 / 49%);
+    animation: rotateShape 8s linear infinite,
+        floatShape 5s ease-in-out infinite;
 }
+
+/* Continuous rotation */
+@keyframes rotateShape {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Up and down movement */
+@keyframes floatShape {
+
+    0%,
+    100% {
+        translate: 0 100px;
+    }
+
+    50% {
+        translate: 0 -30px;
+    }
+}
+
 
 .pt_shape_2 {
     position: absolute;
@@ -994,6 +1087,22 @@ table td:nth-child(3) {
     height: 18px;
     border-radius: 50%;
     background: #6675ff;
+
+    z-index: 5;
+
+    offset-path: rect(0% 100% 100% 0% round 20px);
+    offset-distance: 0%;
+    animation: moveAround 30s linear infinite;
+}
+
+@keyframes moveAround {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
 }
 
 .pt_shape_3 {
@@ -1103,9 +1212,9 @@ table td:nth-child(3) {
 
 /* ========== CERTIFICATION SECTION ========== */
 .pt_certification_sec {
-    padding: 60px 0;
+    padding: 70px 0;
     margin: 60px 0px 10px;
-    background: #f08e8e30;
+    background: #13143f;
 }
 
 .pt_certification_img img {
@@ -1127,12 +1236,13 @@ table td:nth-child(3) {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--primary-color);
+    background: linear-gradient(135deg, #f2f5ea, #e0e9e800);
 }
 
 /* Left Side */
 .pt_contact_left {
     background: linear-gradient(135deg, #f2f5ea, #e0e9e800);
-    padding: 70px 50px;
+    padding: 10px 40px;
     position: relative;
     overflow: hidden;
 }
@@ -1222,7 +1332,11 @@ table td:nth-child(3) {
 
 /* Right Form */
 .pt_contact_right {
-    padding: 0px 50px;
+    padding: 50px 50px;
+    background: #fff;
+    box-shadow: 0px 8px 8px 1px #aaa;
+    border-radius: 20px;
+    border: 1px solid #ddd;
 }
 
 .pt_form_title {
@@ -1235,8 +1349,8 @@ table td:nth-child(3) {
 .pt_form_control {
     width: 100%;
     padding: 16px 18px;
-    border: 1.5px solid #d6dceb;
-    border-radius: 12px;
+    border: 1.5px solid #4f638f;
+    border-radius: 8px;
     margin-bottom: 18px;
     font-size: 16px;
     outline: none;
@@ -1245,7 +1359,7 @@ table td:nth-child(3) {
 }
 
 .pt_form_control::placeholder {
-    color: #9aa4bf;
+    color: #373b47;
 }
 
 .pt_form_control:focus {
@@ -1264,12 +1378,12 @@ table td:nth-child(3) {
 
 /* =========== ACTION BOX =========== */
 .pt_action_box_sec {
-    padding: 70px 0px 70px;
-    background: #f7d7e07a;
+    padding: 70px 0px 0px;
+    /* background: #99999980; */
 }
 
 .pt_action_box {
-    background: #157c89;
+    background: #1a2335;
     border-radius: 12px;
     padding: 60px 86px;
     position: relative;
@@ -1339,9 +1453,20 @@ table td:nth-child(3) {
     z-index: 2;
 }
 
-.pt_action_btn:hover {
-    background: var(--title-color);
-    color: #fff;
+.pt-btn {
+    background: linear-gradient(to right, #b73a09, #dc8154);
+    color: #ffffff;
+    padding: 13px 30px;
+    border-radius: 60px;
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* =========== FOOTER SECTION =========== */
@@ -1715,5 +1840,249 @@ table td:nth-child(3) {
         width: 100%;
         justify-content: center;
         font-size: 16px;
+    }
+}
+
+
+
+/* =====================================
+   LEARNING ROADMAP SECTION
+===================================== */
+
+
+
+.learning_road_map_heading {
+    margin-bottom: 30px;
+}
+
+.learning_road_map_subtitle {
+    display: inline-block;
+    color: #ed5b2a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.learning_road_map_heading h2 {
+    color: #102b45;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.learning_road_map_heading h2 span {
+    color: #ed5b2a;
+}
+
+.learning_road_map_heading p {
+    /* color: #747d89;
+    font-size: 14px; */
+    margin-bottom: 0;
+}
+
+/* =====================================
+   ACCORDION MAIN
+===================================== */
+
+.learning_road_map_accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.learning_road_map_item {
+    border: 1px solid #e5e8ed !important;
+    border-left: 4px solid #ed5b2a !important;
+    border-radius: 11px !important;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(20, 42, 65, 0.04);
+}
+
+.learning_road_map_item .accordion-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    color: #102b45;
+    padding: 13px 16px;
+    box-shadow: none;
+    min-height: 64px;
+}
+
+.learning_road_map_item .accordion-button:not(.collapsed) {
+    background: #dbe1ed;
+    color: #102b45;
+}
+
+/* Remove default Bootstrap arrow */
+
+.learning_road_map_item .accordion-button::after {
+    width: 21px;
+    height: 21px;
+    background-color: #fb6723;
+    background-size: 10px;
+    border-radius: 50%;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   PHASE NUMBER
+===================================== */
+
+.learning_road_map_number {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #092b46;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 50%;
+}
+
+.learning_road_map_item:first-child .learning_road_map_number {
+    background: #ed5b2a;
+}
+
+/* =====================================
+   PHASE INFORMATION
+===================================== */
+
+.learning_road_map_phase_info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+}
+
+.learning_road_map_phase_info small {
+    font-size: 9px;
+    color: #ed5b2a;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.learning_road_map_phase_info strong {
+    font-size: 20px;
+    font-weight: 700;
+    color: #102b45;
+    line-height: 1.4;
+}
+
+/* =====================================
+   MODULE CONTENT
+===================================== */
+
+.learning_road_map_item .accordion-body {
+    padding: 8px 15px 12px;
+    background: #ffffff;
+}
+
+.learning_road_map_module {
+    position: relative;
+    padding: 10px 28px 10px 10px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.learning_road_map_module:hover {
+    background: #f8f9fc;
+}
+
+.learning_road_map_module_title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #142b42;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.learning_road_map_module_title span {
+    position: relative;
+}
+
+.learning_road_map_module_title span::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    background: #ed5b2a;
+    border-radius: 50%;
+}
+
+.learning_road_map_module_title i {
+    position: absolute;
+    right: 0;
+    width: 21px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0f3f8;
+    color: #536273;
+    font-size: 10px;
+}
+
+.learning_road_map_module p {
+    color: #5f656c;
+    margin: 3px 0 0;
+}
+
+.learning_road_map_placeholder {
+    color: #737d89;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 767px) {
+
+    .learning_road_map {
+        padding: 45px 0;
+    }
+
+    .learning_road_map_heading h2 {
+        font-size: 27px;
+    }
+
+    .learning_road_map_item .accordion-button {
+        padding: 12px 10px;
+        gap: 9px;
+    }
+
+    .learning_road_map_number {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 11px;
+    }
+
+    .learning_road_map_phase_info strong {
+        font-size: 12px;
+    }
+
+    .learning_road_map_phase_info small {
+        font-size: 8px;
+    }
+
+    .learning_road_map_item .accordion-body {
+        padding: 8px 12px;
+    }
+
+    .learning_road_map_module {
+        padding: 9px 25px 9px 8px;
     }
 }
