@@ -592,7 +592,7 @@
 .pt_choose_content span .curve_red {
     position: absolute;
     bottom: -2px;
-    /* right: 88px; */
+    right: 0px;
     height: 18px;
     width: 154px;
 }
@@ -1127,6 +1127,7 @@ table td:nth-child(3) {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--primary-color);
+    background: linear-gradient(135deg, #f2f5ea, #e0e9e800);
 }
 
 /* Left Side */
@@ -1222,7 +1223,11 @@ table td:nth-child(3) {
 
 /* Right Form */
 .pt_contact_right {
-    padding: 0px 50px;
+    padding: 50px 25px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 42%);
+    background: #ffffff;
+    border-radius: 20px;
+    width: 460px;
 }
 
 .pt_form_title {
@@ -1265,11 +1270,11 @@ table td:nth-child(3) {
 /* =========== ACTION BOX =========== */
 .pt_action_box_sec {
     padding: 70px 0px 70px;
-    background: #f7d7e07a;
+    /* background: #f7d7e07a; */
 }
 
 .pt_action_box {
-    background: #157c89;
+    background: #003056;
     border-radius: 12px;
     padding: 60px 86px;
     position: relative;

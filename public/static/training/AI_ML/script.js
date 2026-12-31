@@ -4,7 +4,7 @@ emailjs.init({
     publicKey: "1NGBx9jfq_2q4pffw"
 });
 
-document.getElementById("contactForm").addEventListener("submit", function(e) {
+document.getElementById("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
     const submitBtn = document.getElementById("submitBtn");
@@ -16,28 +16,28 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
         "template_yyp5y91",
         this
     )
-    .then(() => {
+        .then(() => {
 
-        document.getElementById("successMsg").classList.remove("d-none");
-        document.getElementById("errorMsg").classList.add("d-none");
+            document.getElementById("successMsg").classList.remove("d-none");
+            document.getElementById("errorMsg").classList.add("d-none");
 
-        this.reset();
+            this.reset();
 
-    })
-    .catch((error) => {
+        })
+        .catch((error) => {
 
-        document.getElementById("errorMsg").classList.remove("d-none");
-        document.getElementById("successMsg").classList.add("d-none");
+            document.getElementById("errorMsg").classList.remove("d-none");
+            document.getElementById("successMsg").classList.add("d-none");
 
-        console.error(error);
+            console.error(error);
 
-    })
-    .finally(() => {
+        })
+        .finally(() => {
 
-        submitBtn.disabled = false;
-        submitBtn.innerText = "Submit";
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit";
 
-    });
+        });
 });
 
 
@@ -66,3 +66,69 @@ window.addEventListener("scroll", function () {
     }
 
 });
+
+
+/* =========================================
+   DOWNLOAD SYLLABUS POPUP
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const openBtn = document.getElementById("downloadSyllabusBtn");
+    const popup = document.getElementById("syllabusPopup");
+    const closeBtn = document.getElementById("closeSyllabusPopup");
+    const registerBtn = document.getElementById("syllabusRegisterBtn");
+
+    if (!openBtn || !popup || !closeBtn) return;
+
+    // Open popup
+    openBtn.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        popup.classList.add("active");
+        document.body.style.overflow = "hidden";
+
+    });
+
+    // Close popup
+    function closePopup() {
+
+        popup.classList.remove("active");
+        document.body.style.overflow = "";
+
+    }
+
+    closeBtn.addEventListener("click", closePopup);
+
+    // Close when clicking outside popup
+    popup.addEventListener("click", function (e) {
+
+        if (e.target === popup) {
+            closePopup();
+        }
+
+    });
+
+    // Close using Escape key
+    document.addEventListener("keydown", function (e) {
+
+        if (e.key === "Escape" && popup.classList.contains("active")) {
+            closePopup();
+        }
+
+    });
+
+    // Register button
+    if (registerBtn) {
+
+        registerBtn.addEventListener("click", function () {
+            closePopup();
+        });
+
+    }
+
+});
+
+
+console.log("PPM Infotech scripts loaded successfully.");

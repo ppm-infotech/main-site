@@ -4,11 +4,17 @@
     word-spacing: 6px;
 }
 
+.hero-img-box {
+    background: #0055c4a3;
+    border: 5px solid #9f9f9fd6;
+    border-radius: 30px;
+}
+
 .hero-banner {
     overflow: hidden;
     z-index: 1;
     width: 100%;
-    background: url(/static/training/assets/Banner-Background-Image.png);
+    background: url(/static/training/assets/AIML/AIML-banner-background-image.jpeg);
     padding: 0;
     margin-top: -125px;
     height: 800px;

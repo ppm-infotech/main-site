@@ -125,7 +125,7 @@ function Header() {
                         </a>
                       </li>
 
-                      <li>
+                      {/* <li>
                         <a
                           className="dropdown-item"
                           href="https://ppminfotech.com/web-design-course/"
@@ -134,7 +134,7 @@ function Header() {
                         >
                           Web Designing
                         </a>
-                      </li>
+                      </li> */}
 
                       <li>
                         <a

@@ -44,19 +44,19 @@ function HomeCounter() {
         <div className="row">
 
           <CounterItem
-            target={1500}
+            target={2000}
             title="Total Project"
             icon="fa-solid fa-gears"
           />
 
           <CounterItem
-            target={2100}
+            target={1500}
             title="Our Clients"
             icon="fa-solid fa-user-check"
           />
 
           <CounterItem
-            target={10}
+            target={11}
             title="Industry Expertise"
             icon="fa-solid fa-handshake"
           />
